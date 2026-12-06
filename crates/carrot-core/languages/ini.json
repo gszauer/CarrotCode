@@ -1,0 +1,15 @@
+{
+  "name": "INI",
+  "files": ["%.ini$", "%.cfg$", "%.conf$", "%.inf$", "%.reg$", "%.properties$", "%.desktop$", "%.service$", "%.editorconfig$", "^%.gitconfig$", "^%.gitmodules$", "^%.npmrc$"],
+  "comment": ";",
+  "patterns": [
+    { "pattern": "^%s*[;#].*", "type": "comment" },
+    { "pattern": "^%s*%[[^%]]*%]", "type": "keyword2" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": "^%s*[^=:%s][^=:]-%s*%f[=:]", "type": "keyword" },
+    { "pattern": "%f[%w_%.%-]%-?%d+[%d%.]*%f[^%w_%.%-]", "type": "number" },
+    { "pattern": "[=:]", "type": "operator" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": { "literal": ["true", "false", "yes", "no", "on", "off", "True", "False"] }
+}

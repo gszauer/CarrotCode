@@ -1,0 +1,66 @@
+Carrot Code
+Copyright (c) 2026 Gabor Szauer. MIT licence (see LICENSE).
+
+Carrot Code contains or is derived from the following third-party work.
+
+------------------------------------------------------------------------------
+lite and lite-xl: the editing design and the syntax definition format; several
+built-in language definitions (C, CSS, HTML, JavaScript, Lua, Markdown, Python,
+XML) are adapted from theirs.
+
+Copyright (c) 2020 rxi
+Copyright (c) 2020-2022 Francesco Abbate
+Copyright (c) 2022-present Lite XL Team
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Lua 5.4 pattern matching (crates/carrot-core/src/lua_pattern.rs is a port of the
+matcher in lstrlib.c).
+
+Copyright (C) 1994-2024 Lua.org, PUC-Rio.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+of the Software, and to permit persons to whom the Software is furnished to do
+so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+------------------------------------------------------------------------------
+Monaspace Neon (assets/fonts/MonaspaceNeon-Regular.ttf)
+Copyright (c) 2023, GitHub. SIL Open Font License 1.1: assets/fonts/Monaspace-LICENSE.txt
+
+------------------------------------------------------------------------------
+The Craft UI framework (storytold/craft-libs) and the copies of its UI crates in
+vendor/craft (from PixelPlacer): MIT or Apache 2.0, see vendor/craft/LICENSE-MIT,
+vendor/craft/LICENSE-APACHE, vendor/craft/NOTICE and vendor/craft/ATTRIBUTION.md.
+
+The Rust crates Carrot Code depends on carry their own licences; see Cargo.lock.

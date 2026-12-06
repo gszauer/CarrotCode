@@ -1,0 +1,27 @@
+{
+  "name": "JavaScript",
+  "files": ["%.js$", "%.mjs$", "%.cjs$", "%.jsx$", "%.json5$"],
+  "headers": ["^#!.*node"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": ["/%f[^/*%s=]", "[/\n]", "\\"], "type": "string" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": ["`", "`", "\\"], "type": "string" },
+    { "pattern": "0[xXbBoO][%x_]+n?", "type": "number" },
+    { "pattern": "%d[%d_]*[%d%.eE]*n?", "type": "number" },
+    { "pattern": "%.%d+[%deE]*", "type": "number" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&%?:]", "type": "operator" },
+    { "pattern": "class%s+()[%a_$][%w_$]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "[%a_$][%w_$]*%f[(]", "type": "function" },
+    { "pattern": "[%a_$][%w_$]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["async", "await", "break", "case", "catch", "class", "const", "continue", "debugger", "default", "delete", "do", "else", "export", "extends", "finally", "for", "from", "function", "get", "if", "import", "in", "instanceof", "let", "new", "of", "return", "set", "static", "super", "switch", "throw", "try", "typeof", "var", "void", "while", "with", "yield", "as"],
+    "keyword2": ["this", "arguments", "window", "document", "console", "globalThis", "Math", "JSON", "Promise", "Object", "Array", "String", "Number", "Map", "Set", "Symbol", "Error"],
+    "literal": ["true", "false", "null", "undefined", "NaN", "Infinity"]
+  }
+}

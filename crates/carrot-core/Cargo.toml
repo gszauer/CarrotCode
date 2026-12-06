@@ -1,0 +1,12 @@
+[package]
+name = "carrot-core"
+description = "The editing core of Carrot Code: documents, selections, undo, syntax and search, with no UI"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+regex = { version = "1", default-features = false, features = ["std", "perf", "unicode"] }

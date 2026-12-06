@@ -1,0 +1,23 @@
+{
+  "name": "TOML",
+  "files": ["%.toml$", "Cargo%.lock$", "Pipfile$", "%.tml$"],
+  "comment": "#",
+  "patterns": [
+    { "pattern": "#.*", "type": "comment" },
+    { "pattern": ["\"\"\"", "\"\"\""], "type": "string" },
+    { "pattern": ["'''", "'''"], "type": "string" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'"], "type": "string" },
+    { "pattern": "^%s*%[%[[^%]]*%]%]", "type": "keyword2" },
+    { "pattern": "^%s*%[[^%]]*%]", "type": "keyword2" },
+    { "pattern": "%d%d%d%d%-%d%d%-%d%d[T ]?[%d:%.Z%+%-]*", "type": "number" },
+    { "pattern": "[%+%-]?0[xob][%x_]+", "type": "number" },
+    { "pattern": "[%+%-]?%d[%d_]*[%d%.eE_%+%-]*", "type": "number" },
+    { "pattern": "[%+%-]?inf", "type": "number" },
+    { "pattern": "[%+%-]?nan", "type": "number" },
+    { "pattern": "[%w_%-%.]+%s*%f[=]", "type": "keyword" },
+    { "pattern": "[=%[%]{},%.]", "type": "operator" },
+    { "pattern": "[%a_][%w_%-]*", "type": "symbol" }
+  ],
+  "symbols": { "literal": ["true", "false"] }
+}

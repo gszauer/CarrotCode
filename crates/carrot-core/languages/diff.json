@@ -1,0 +1,16 @@
+{
+  "name": "Diff",
+  "files": ["%.diff$", "%.patch$", "%.rej$"],
+  "headers": ["^diff ", "^%-%-%- ", "^Index: "],
+  "patterns": [
+    { "pattern": "^diff .*", "type": "keyword" },
+    { "pattern": "^index .*", "type": "comment" },
+    { "pattern": "^%+%+%+ .*", "type": "keyword" },
+    { "pattern": "^%-%-%- .*", "type": "keyword" },
+    { "pattern": "^@@.-@@", "type": "number" },
+    { "pattern": "^%+.*", "type": "string" },
+    { "pattern": "^%-.*", "type": "keyword2" },
+    { "pattern": "^!.*", "type": "function" },
+    { "pattern": "^\\ .*", "type": "comment" }
+  ]
+}

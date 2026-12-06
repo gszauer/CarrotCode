@@ -1,0 +1,22 @@
+{
+  "name": "YAML",
+  "files": ["%.ya?ml$", "%.clang%-format$", "%.clang%-tidy$"],
+  "comment": "#",
+  "patterns": [
+    { "pattern": "%s#.*", "type": "comment" },
+    { "pattern": "^#.*", "type": "comment" },
+    { "pattern": "^%-%-%-.*", "type": "comment" },
+    { "pattern": "^%.%.%..*", "type": "comment" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'"], "type": "string" },
+    { "pattern": "^%s*%-%s+()[%w_%-%.%$/ ]+%s*%f[:]", "type": ["operator", "keyword"] },
+    { "pattern": "^%s*[%w_%-%.%$/ ]+%s*%f[:]", "type": "keyword" },
+    { "pattern": "^%s*%-%f[%s]", "type": "operator" },
+    { "pattern": "[&%*][%w_%-]+", "type": "keyword2" },
+    { "pattern": "!!?[%w_]+", "type": "keyword2" },
+    { "pattern": "%f[%w_%.%-]%-?%d+[%d%.eE_]*%f[^%w_%.%-]", "type": "number" },
+    { "pattern": "[:|>{}%[%],]", "type": "operator" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": { "literal": ["true", "false", "null", "yes", "no", "on", "off", "True", "False", "Null", "TRUE", "FALSE", "NULL", "~"] }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "PHP",
+  "files": ["%.php$", "%.phtml$", "%.php%d$"],
+  "headers": ["^<%?php", "^#!.*php"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "<%?php", "type": "keyword2" },
+    { "pattern": "%?>", "type": "keyword2" },
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": "#[^%[].*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": "%$[%a_][%w_]*", "type": "keyword2" },
+    { "pattern": "0[xX]%x+", "type": "number" },
+    { "pattern": "%d[%d_]*[%d%.eE]*", "type": "number" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&%?:%.]", "type": "operator" },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["abstract", "and", "as", "break", "callable", "case", "catch", "class", "clone", "const", "continue", "declare", "default", "do", "echo", "else", "elseif", "empty", "enddeclare", "endfor", "endforeach", "endif", "endswitch", "endwhile", "enum", "extends", "final", "finally", "fn", "for", "foreach", "function", "global", "goto", "if", "implements", "include", "include_once", "instanceof", "insteadof", "interface", "isset", "list", "match", "namespace", "new", "or", "print", "private", "protected", "public", "readonly", "require", "require_once", "return", "static", "switch", "throw", "trait", "try", "unset", "use", "var", "while", "xor", "yield"],
+    "keyword2": ["self", "parent", "array", "int", "float", "bool", "string", "void", "mixed", "object", "iterable", "never"],
+    "literal": ["true", "false", "null", "TRUE", "FALSE", "NULL"]
+  }
+}

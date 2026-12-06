@@ -1,0 +1,34 @@
+{
+  "name": "C++",
+  "files": ["%.cpp$", "%.cc$", "%.cxx$", "%.c%+%+$", "%.hpp$", "%.hh$", "%.hxx$", "%.h%+%+$", "%.ipp$", "%.tpp$", "%.ixx$", "%.cppm$"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": "^%s*#%s*include%s+()<[^>]*>", "type": ["keyword", "string"] },
+    { "pattern": "^%s*#%s*[%a_][%w_]*", "type": "keyword" },
+    { "pattern": ["R\"%(", "%)\""], "type": "string" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": "0[xX][%x']+[uUlL]*", "type": "number" },
+    { "pattern": "0[bB][01']+[uUlL]*", "type": "number" },
+    { "pattern": "%d[%d']*[%d%.eE]*[fFuUlL]*", "type": "number" },
+    { "pattern": "%.%d+[%deE]*[fF]?", "type": "number" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&%?:]", "type": "operator" },
+    { "pattern": "class%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "struct%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "union%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "namespace%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "enum%s+class%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "_?%u[%u_][%u%d_]*%f[^%w_]", "type": "number" },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "std()::", "type": ["keyword2", "operator"] },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["if", "else", "do", "while", "for", "break", "continue", "return", "goto", "struct", "union", "class", "typedef", "using", "enum", "extern", "static", "volatile", "const", "constexpr", "consteval", "constinit", "inline", "switch", "case", "default", "auto", "register", "sizeof", "alignof", "alignas", "decltype", "new", "delete", "this", "public", "private", "protected", "virtual", "override", "final", "explicit", "friend", "mutable", "namespace", "template", "typename", "try", "catch", "throw", "noexcept", "operator", "static_cast", "dynamic_cast", "const_cast", "reinterpret_cast", "static_assert", "thread_local", "co_await", "co_yield", "co_return", "concept", "requires", "export", "import", "module", "and", "or", "not", "xor"],
+    "keyword2": ["void", "int", "short", "long", "signed", "unsigned", "char", "char8_t", "char16_t", "char32_t", "wchar_t", "float", "double", "bool", "size_t", "ptrdiff_t", "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t", "uint16_t", "uint32_t", "uint64_t", "string", "vector", "map", "unordered_map", "set", "array", "unique_ptr", "shared_ptr", "optional", "variant"],
+    "literal": ["true", "false", "NULL", "nullptr"]
+  }
+}

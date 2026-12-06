@@ -1,0 +1,15 @@
+{
+  "name": "Dockerfile",
+  "files": ["^Dockerfile$", "^Dockerfile%..*", "%.dockerfile$", "^Containerfile$"],
+  "comment": "#",
+  "patterns": [
+    { "pattern": "^%s*#.*", "type": "comment" },
+    { "pattern": "^%s*%u+%f[%s]", "type": "keyword" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'"], "type": "string" },
+    { "pattern": "%${?[%a_][%w_]*}?", "type": "keyword2" },
+    { "pattern": "%-%-[%a][%w%-]*", "type": "keyword2" },
+    { "pattern": "%d+", "type": "number" },
+    { "pattern": "[%a_][%w_%-]*", "type": "symbol" }
+  ]
+}

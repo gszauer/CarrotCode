@@ -1,0 +1,25 @@
+{
+  "name": "GLSL",
+  "files": ["%.glsl$", "%.vert$", "%.frag$", "%.geom$", "%.comp$", "%.tesc$", "%.tese$", "%.vs$", "%.fs$", "%.wgsl$"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": "^%s*#%s*[%a_][%w_]*", "type": "keyword" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": "0[xX]%x+[uU]?", "type": "number" },
+    { "pattern": "%d+[%d%.eE]*[fFuUlL]*", "type": "number" },
+    { "pattern": "%.%d+[%deE]*[fF]?", "type": "number" },
+    { "pattern": "@[%a_][%w_]*", "type": "keyword2" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&%?:]", "type": "operator" },
+    { "pattern": "gl_[%w_]+", "type": "literal" },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["attribute", "const", "uniform", "varying", "buffer", "shared", "coherent", "volatile", "restrict", "readonly", "writeonly", "layout", "centroid", "flat", "smooth", "noperspective", "patch", "sample", "break", "continue", "do", "for", "while", "switch", "case", "default", "if", "else", "subroutine", "in", "out", "inout", "invariant", "precise", "discard", "return", "struct", "precision", "highp", "mediump", "lowp", "fn", "let", "var", "loop", "return"],
+    "keyword2": ["void", "bool", "int", "uint", "float", "double", "vec2", "vec3", "vec4", "ivec2", "ivec3", "ivec4", "uvec2", "uvec3", "uvec4", "bvec2", "bvec3", "bvec4", "dvec2", "dvec3", "dvec4", "mat2", "mat3", "mat4", "mat2x2", "mat2x3", "mat2x4", "mat3x2", "mat3x3", "mat3x4", "mat4x2", "mat4x3", "mat4x4", "sampler1D", "sampler2D", "sampler3D", "samplerCube", "sampler2DShadow", "sampler2DArray", "image2D", "f32", "i32", "u32", "f16", "vec2f", "vec3f", "vec4f", "mat4x4f"],
+    "literal": ["true", "false"]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "C",
+  "files": ["%.c$", "%.h$", "%.inl$"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": "^%s*#%s*include%s+()<[^>]*>", "type": ["keyword", "string"] },
+    { "pattern": "^%s*#%s*[%a_][%w_]*", "type": "keyword" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": "0[xX]%x+[uUlL]*", "type": "number" },
+    { "pattern": "%d+[%d%.eE]*[fFuUlL]*", "type": "number" },
+    { "pattern": "%.%d+[%deE]*[fF]?", "type": "number" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&%?:]", "type": "operator" },
+    { "pattern": "struct%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "union%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "enum%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "_?%u[%u_][%u%d_]*%f[^%w_]", "type": "number" },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["if", "then", "else", "elseif", "do", "while", "for", "break", "continue", "return", "goto", "struct", "union", "typedef", "enum", "extern", "static", "volatile", "const", "inline", "switch", "case", "default", "auto", "register", "restrict", "sizeof", "_Alignas", "_Alignof", "_Atomic", "_Generic", "_Noreturn", "_Static_assert", "_Thread_local", "alignas", "alignof", "static_assert", "thread_local", "typeof"],
+    "keyword2": ["void", "int", "short", "long", "signed", "unsigned", "char", "float", "double", "bool", "_Bool", "_Complex", "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t", "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t", "uint16_t", "uint32_t", "uint64_t", "wchar_t", "FILE"],
+    "literal": ["true", "false", "NULL", "nullptr"]
+  }
+}

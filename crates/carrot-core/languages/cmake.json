@@ -1,0 +1,18 @@
+{
+  "name": "CMake",
+  "files": ["CMakeLists%.txt$", "%.cmake$"],
+  "comment": "#",
+  "patterns": [
+    { "pattern": ["#%[%[", "%]%]"], "type": "comment" },
+    { "pattern": "#.*", "type": "comment" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["%[%[", "%]%]"], "type": "string" },
+    { "pattern": "%${[^}]*}", "type": "keyword2" },
+    { "pattern": "%$ENV{[^}]*}", "type": "keyword2" },
+    { "pattern": "%d+[%d%.]*", "type": "number" },
+    { "pattern": "%u[%u%d_]+%f[^%w_]", "type": "literal" },
+    { "pattern": "[%a_][%w_]*%s*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": { "keyword": ["if", "elseif", "else", "endif", "foreach", "endforeach", "while", "endwhile", "function", "endfunction", "macro", "endmacro", "return", "break", "continue"] }
+}

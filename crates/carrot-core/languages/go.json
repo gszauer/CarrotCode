@@ -1,0 +1,26 @@
+{
+  "name": "Go",
+  "files": ["%.go$"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["`", "`"], "type": "string" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": "0[xXbBoO][%x_]+", "type": "number" },
+    { "pattern": "%d[%d_]*[%d%.eE_]*i?", "type": "number" },
+    { "pattern": ":=", "type": "operator" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&:]", "type": "operator" },
+    { "pattern": "func%s+()[%a_][%w_]*", "type": ["keyword", "function"] },
+    { "pattern": "type%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["break", "case", "chan", "const", "continue", "default", "defer", "else", "fallthrough", "for", "func", "go", "goto", "if", "import", "interface", "map", "package", "range", "return", "select", "struct", "switch", "type", "var"],
+    "keyword2": ["bool", "byte", "complex64", "complex128", "error", "float32", "float64", "int", "int8", "int16", "int32", "int64", "rune", "string", "uint", "uint8", "uint16", "uint32", "uint64", "uintptr", "any", "comparable", "append", "cap", "close", "copy", "delete", "len", "make", "new", "panic", "print", "println", "recover"],
+    "literal": ["true", "false", "nil", "iota"]
+  }
+}

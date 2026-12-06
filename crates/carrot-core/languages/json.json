@@ -1,0 +1,16 @@
+{
+  "name": "JSON",
+  "files": ["%.json$", "%.jsonc$", "%.geojson$", "%.webmanifest$", "%.code%-workspace$", "%.babelrc$", "%.eslintrc$"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": "\"[^\"\\]*\"()%s*:", "type": ["keyword", "operator"] },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": "-?%d+[%d%.eE%+%-]*", "type": "number" },
+    { "pattern": "[%[%]{}:,]", "type": "operator" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": { "literal": ["true", "false", "null"] }
+}

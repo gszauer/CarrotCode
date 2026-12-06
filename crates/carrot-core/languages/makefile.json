@@ -1,0 +1,19 @@
+{
+  "name": "Makefile",
+  "files": ["^[Mm]akefile$", "^GNUmakefile$", "%.mk$", "%.mak$", "^makefile%..*", "^Makefile%..*"],
+  "comment": "#",
+  "patterns": [
+    { "pattern": "#.*", "type": "comment" },
+    { "pattern": "%$%(()[^%)]*()%)", "type": ["operator", "keyword2", "operator"] },
+    { "pattern": "%${[^}]*}", "type": "keyword2" },
+    { "pattern": "%$[@%%<%?%^%+%*]", "type": "keyword2" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'"], "type": "string" },
+    { "pattern": "^[%w_%-%./%%%$%(%)]+%s*%f[:]", "type": "function" },
+    { "pattern": "^%.[%u_]+", "type": "keyword" },
+    { "pattern": "^%s*[%w_]+%s*()[%?:%+]?=", "type": ["keyword2", "operator"] },
+    { "pattern": "[:=]", "type": "operator" },
+    { "pattern": "[%a_][%w_%-]*", "type": "symbol" }
+  ],
+  "symbols": { "keyword": ["include", "ifeq", "ifneq", "ifdef", "ifndef", "else", "endif", "define", "endef", "export", "unexport", "override", "vpath", "-include", "sinclude"] }
+}

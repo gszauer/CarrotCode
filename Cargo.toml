@@ -1,0 +1,123 @@
+[workspace]
+members = [".", "crates/carrot-core"]
+exclude = ["vendor", "references"]
+resolver = "3"
+
+[workspace.package]
+version = "4.0.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.100"
+
+[package]
+name = "carrotcode"
+description = "Carrot Code: a lightweight, tab-based text editor for programmers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+default-run = "carrotcode"
+
+[[bin]]
+name = "carrotcode"
+path = "src/main.rs"
+
+[dependencies]
+carrot-core = { path = "crates/carrot-core" }
+craft = { git = "https://github.com/storytold/craft-libs", rev = "f0f9bb38ff21cd1bf7fa68f08f9f0cc7f22983fa", default-features = false, features = ["ui-app", "window", "quit", "menu"] }
+egui = { version = "0.37", default-features = false }
+eframe = { version = "=0.37.0", default-features = false, features = ["wgpu", "x11", "wayland", "clipboard", "default_fonts"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+web-time = "1"
+# Encoding › QR: making and reading QR codes, as PNG images, several in a zip. png, crc32fast and miniz_oxide are the
+# versions the UI stack already builds.
+qrcodegen = "1.8"
+rqrr = "0.11"
+png = "0.18"
+crc32fast = "1.5"
+miniz_oxide = "0.8"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# Installed fonts for chars the bundled faces lack (⌘, CJK, symbols); the browser has no access to them.
+craft = { git = "https://github.com/storytold/craft-libs", rev = "f0f9bb38ff21cd1bf7fa68f08f9f0cc7f22983fa", default-features = false, features = ["ui-system_fonts"] }
+rfd = "0.17"
+directories = "6"
+arboard = { version = "3.7", default-features = false }
+
+# Finder's Open With, double-clicks and drops on the Dock icon arrive as Apple events, not as arguments.
+[target.'cfg(target_os = "macos")'.dependencies]
+fmv-macos-events = "=0.1.0"
+# The user defaults that keep AppKit's own items (Writing Tools, AutoFill, Dictation, Emoji) out of the Edit menu.
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSUserDefaults"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = [
+    "Blob", "BlobPropertyBag", "Document", "Element", "Event", "EventTarget", "File", "FileList", "FileReader",
+    "HtmlAnchorElement", "HtmlCanvasElement", "HtmlElement", "HtmlInputElement", "Node", "Storage", "Url", "Window",
+    "BeforeUnloadEvent", "console", "KeyboardEvent", "CssStyleDeclaration",
+] }
+
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# Release builds favour size: the libraries (UI framework, GPU, fonts, windowing) are built for size, and whole-program
+# LTO drops what the app never calls. The editor itself (the app and its core: tokenizing, layout, editing) stays at
+# full speed: built for size, highlighting a large file takes twice as long, while the UI pass stays well under a
+# millisecond either way.
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+
+# `strip` again here: cargo resets it for a package with an override of its own.
+[profile.release.package.carrotcode]
+opt-level = 3
+strip = "symbols"
+
+[profile.release.package.carrot-core]
+opt-level = 3
+
+# The browser build (`trunk build --release`, see index.html): everything built for size, since the download is what
+# a visitor waits for. Only debug info is stripped: wasm-bindgen and wasm-opt read the module's `target_features`
+# section, which a full strip removes.
+[profile.web-release]
+inherits = "release"
+strip = "debuginfo"
+
+[profile.web-release.package.carrotcode]
+opt-level = "s"
+strip = "debuginfo"
+
+[profile.web-release.package.carrot-core]
+opt-level = "s"
+
+# The craft UI framework pins one egui fork for every egui crate, and the app must patch to the same revision.
+[patch.crates-io]
+ecolor = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+emath = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+epaint = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+epaint_default_fonts = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui-winit = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui-wgpu = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+egui_glow = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+eframe = { git = "https://github.com/storytold/egui.git", rev = "14c39fed181756be6f357c284354e0ab55b64443" }
+winit = { git = "https://github.com/storytold/winit.git", rev = "f8b490f135ea439dd31aae100bb5591c63cb076f" }
+
+# PixelPlacer's copies of the craft UI crates: the cross dock (a pane's centre tab target inside four split targets)
+# and its document-tab changes. See vendor/craft/README.md.
+[patch."https://github.com/storytold/craft-libs"]
+craft-ui-contract = { path = "vendor/craft/crates/ui-contract" }
+craft-ui-panels = { path = "vendor/craft/crates/ui-panels" }
+craft-ui-widgets = { path = "vendor/craft/crates/ui-widgets" }
+craft-ui-patterns = { path = "vendor/craft/crates/ui-patterns" }

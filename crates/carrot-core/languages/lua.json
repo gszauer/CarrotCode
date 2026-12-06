@@ -1,0 +1,31 @@
+{
+  "name": "Lua",
+  "files": ["%.lua$", "%.rockspec$", "%.luau$"],
+  "headers": ["^#!.*lua"],
+  "comment": "--",
+  "block_comment": ["--[[", "]]"],
+  "patterns": [
+    { "pattern": ["%-%-%[%[", "%]%]"], "type": "comment" },
+    { "pattern": ["%-%-%[=%[", "%]=%]"], "type": "comment" },
+    { "pattern": "%-%-.*", "type": "comment" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": ["%[%[", "%]%]"], "type": "string" },
+    { "pattern": ["%[=%[", "%]=%]"], "type": "string" },
+    { "pattern": "0x%x+", "type": "number" },
+    { "pattern": "%d+[%d%.eE]*", "type": "number" },
+    { "pattern": "%.%d+[%deE]*", "type": "number" },
+    { "pattern": "<%a+>", "type": "keyword2" },
+    { "pattern": "%.%.%.?", "type": "operator" },
+    { "pattern": "[<>~=]=", "type": "operator" },
+    { "pattern": "[%+%-=/%*%^%%#<>]", "type": "operator" },
+    { "pattern": "[%a_][%w_]*()%s*%f[(\"'{]", "type": ["function", "normal"] },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" },
+    { "pattern": "::[%a_][%w_]*::", "type": "function" }
+  ],
+  "symbols": {
+    "keyword": ["if", "then", "elseif", "else", "do", "end", "while", "repeat", "until", "for", "in", "break", "return", "local", "function", "goto", "and", "or", "not"],
+    "keyword2": ["self", "_ENV", "_G"],
+    "literal": ["true", "false", "nil"]
+  }
+}

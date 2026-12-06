@@ -1,0 +1,28 @@
+{
+  "name": "C#",
+  "files": ["%.cs$", "%.csx$"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": "^%s*#%s*[%a_][%w_]*", "type": "keyword" },
+    { "pattern": ["@\"", "\""], "type": "string" },
+    { "pattern": ["%$\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": "0[xX][%x_]+[uUlL]*", "type": "number" },
+    { "pattern": "%d[%d_]*[%d%.eE]*[fFdDmMuUlL]*", "type": "number" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&%?:]", "type": "operator" },
+    { "pattern": "class%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "struct%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "interface%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["abstract", "as", "base", "break", "case", "catch", "checked", "class", "const", "continue", "default", "delegate", "do", "else", "enum", "event", "explicit", "extern", "finally", "fixed", "for", "foreach", "goto", "if", "implicit", "in", "interface", "internal", "is", "lock", "namespace", "new", "operator", "out", "override", "params", "private", "protected", "public", "readonly", "record", "ref", "return", "sealed", "sizeof", "stackalloc", "static", "struct", "switch", "this", "throw", "try", "typeof", "unchecked", "unsafe", "using", "virtual", "volatile", "while", "async", "await", "get", "set", "init", "var", "yield", "where", "when", "with", "required", "global", "nameof", "partial", "dynamic", "file", "scoped"],
+    "keyword2": ["bool", "byte", "sbyte", "char", "decimal", "double", "float", "int", "uint", "long", "ulong", "short", "ushort", "object", "string", "void", "nint", "nuint", "String", "Object", "Task", "List", "Dictionary"],
+    "literal": ["true", "false", "null", "value"]
+  }
+}

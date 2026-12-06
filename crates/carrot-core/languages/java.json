@@ -1,0 +1,26 @@
+{
+  "name": "Java",
+  "files": ["%.java$"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": ["\"\"\"", "\"\"\""], "type": "string" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": "0[xX][%x_]+[lL]?", "type": "number" },
+    { "pattern": "%d[%d_]*[%d%.eE]*[fFdDlL]?", "type": "number" },
+    { "pattern": "@[%a_][%w_]*", "type": "keyword2" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&%?:]", "type": "operator" },
+    { "pattern": "class%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "interface%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["abstract", "assert", "break", "case", "catch", "class", "const", "continue", "default", "do", "else", "enum", "extends", "final", "finally", "for", "goto", "if", "implements", "import", "instanceof", "interface", "native", "new", "package", "private", "protected", "public", "return", "static", "strictfp", "super", "switch", "synchronized", "this", "throw", "throws", "transient", "try", "volatile", "while", "var", "record", "sealed", "permits", "yield", "module", "exports", "requires"],
+    "keyword2": ["boolean", "byte", "char", "double", "float", "int", "long", "short", "void", "String", "Object", "Integer", "Long", "Double", "Float", "Boolean", "List", "Map", "Set"],
+    "literal": ["true", "false", "null"]
+  }
+}

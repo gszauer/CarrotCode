@@ -1,0 +1,25 @@
+{
+  "name": "HLSL",
+  "files": ["%.hlsl$", "%.hlsli$", "%.fx$", "%.fxh$", "%.cginc$", "%.shader$", "%.usf$", "%.ush$", "%.metal$"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": "^%s*#%s*[%a_][%w_]*", "type": "keyword" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": "0[xX]%x+[uU]?", "type": "number" },
+    { "pattern": "%d+[%d%.eE]*[fFhHuUlL]*", "type": "number" },
+    { "pattern": "%.%d+[%deE]*[fF]?", "type": "number" },
+    { "pattern": ":%s*()[%a_][%w_]*", "type": ["operator", "keyword2"] },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&%?:]", "type": "operator" },
+    { "pattern": "%[%[?[%a_][%w_]*", "type": "keyword2" },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["break", "case", "cbuffer", "const", "continue", "default", "discard", "do", "else", "extern", "for", "groupshared", "if", "in", "inline", "inout", "namespace", "nointerpolation", "out", "packoffset", "precise", "register", "return", "shared", "static", "struct", "switch", "tbuffer", "typedef", "uniform", "volatile", "while", "kernel", "vertex", "fragment", "device", "constant", "thread", "threadgroup", "using"],
+    "keyword2": ["void", "bool", "int", "uint", "dword", "half", "float", "double", "min16float", "min16int", "float2", "float3", "float4", "half2", "half3", "half4", "int2", "int3", "int4", "uint2", "uint3", "uint4", "bool2", "bool3", "bool4", "float2x2", "float3x3", "float4x4", "float3x4", "float4x3", "matrix", "vector", "Texture2D", "Texture3D", "TextureCube", "Texture2DArray", "SamplerState", "SamplerComparisonState", "RWTexture2D", "Buffer", "RWBuffer", "StructuredBuffer", "RWStructuredBuffer", "ByteAddressBuffer", "RWByteAddressBuffer", "ConstantBuffer", "sampler", "texture2d", "texture3d", "texturecube"],
+    "literal": ["true", "false"]
+  }
+}

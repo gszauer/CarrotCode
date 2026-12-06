@@ -1,0 +1,23 @@
+{
+  "name": "Shell",
+  "files": ["%.sh$", "%.bash$", "%.zsh$", "%.ksh$", "%.fish$", "^%.bashrc$", "^%.bash_profile$", "^%.zshrc$", "^%.zprofile$", "^%.profile$", "PKGBUILD$", "%.ebuild$", "^%.env$", "%.envrc$"],
+  "headers": ["^#!.*sh%s*$", "^#!.*bash", "^#!.*zsh", "^#!.*/env sh"],
+  "comment": "#",
+  "patterns": [
+    { "pattern": "$[%a_@*#%?%-%$!%d][%w_]*", "type": "keyword2" },
+    { "pattern": "%${[^}]*}", "type": "keyword2" },
+    { "pattern": "#.*", "type": "comment" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'"], "type": "string" },
+    { "pattern": ["`", "`", "\\"], "type": "string" },
+    { "pattern": "%f[%w_%.%-]%d+%f[^%w_%.%-]", "type": "number" },
+    { "pattern": "[!<>|&%[%]=*;]", "type": "operator" },
+    { "pattern": "%-%-?[%a_][%w_%-]*", "type": "keyword2" },
+    { "pattern": "[%a_][%w_%-]*%s*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_%-]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["case", "do", "done", "elif", "else", "esac", "fi", "for", "function", "if", "in", "select", "then", "time", "until", "while", "echo", "printf", "read", "local", "export", "return", "exit", "set", "unset", "source", "alias", "cd", "declare", "readonly", "shift", "trap", "eval", "exec", "test", "break", "continue"],
+    "literal": ["true", "false"]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "SQL",
+  "files": ["%.sql$", "%.ddl$", "%.dml$", "%.psql$", "%.mysql$"],
+  "comment": "--",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "%-%-.*", "type": "comment" },
+    { "pattern": "#.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": ["\"", "\""], "type": "keyword2" },
+    { "pattern": ["`", "`"], "type": "keyword2" },
+    { "pattern": "%d+[%d%.eE]*", "type": "number" },
+    { "pattern": "[@:%$]%w+", "type": "keyword2" },
+    { "pattern": "[%+%-=/%*%%<>!|&]", "type": "operator" },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["select", "from", "where", "and", "or", "not", "in", "is", "null", "like", "between", "insert", "into", "values", "update", "set", "delete", "create", "table", "view", "index", "drop", "alter", "add", "column", "primary", "key", "foreign", "references", "unique", "default", "check", "constraint", "join", "inner", "left", "right", "full", "outer", "cross", "on", "using", "group", "by", "order", "having", "limit", "offset", "asc", "desc", "distinct", "union", "all", "except", "intersect", "as", "case", "when", "then", "else", "end", "exists", "begin", "commit", "rollback", "transaction", "with", "recursive", "returning", "if", "database", "schema", "grant", "revoke", "trigger", "procedure", "function", "return", "returns", "declare", "cascade", "temporary", "replace", "explain", "analyze", "vacuum", "pragma",
+      "SELECT", "FROM", "WHERE", "AND", "OR", "NOT", "IN", "IS", "NULL", "LIKE", "BETWEEN", "INSERT", "INTO", "VALUES", "UPDATE", "SET", "DELETE", "CREATE", "TABLE", "VIEW", "INDEX", "DROP", "ALTER", "ADD", "COLUMN", "PRIMARY", "KEY", "FOREIGN", "REFERENCES", "UNIQUE", "DEFAULT", "CHECK", "CONSTRAINT", "JOIN", "INNER", "LEFT", "RIGHT", "FULL", "OUTER", "CROSS", "ON", "USING", "GROUP", "BY", "ORDER", "HAVING", "LIMIT", "OFFSET", "ASC", "DESC", "DISTINCT", "UNION", "ALL", "EXCEPT", "INTERSECT", "AS", "CASE", "WHEN", "THEN", "ELSE", "END", "EXISTS", "BEGIN", "COMMIT", "ROLLBACK", "TRANSACTION", "WITH", "RECURSIVE", "RETURNING", "IF", "DATABASE", "SCHEMA", "GRANT", "REVOKE", "TRIGGER", "PROCEDURE", "FUNCTION", "RETURN", "RETURNS", "DECLARE", "CASCADE", "TEMPORARY", "REPLACE", "EXPLAIN", "ANALYZE", "VACUUM", "PRAGMA"],
+    "keyword2": ["int", "integer", "bigint", "smallint", "tinyint", "real", "float", "double", "decimal", "numeric", "char", "varchar", "text", "blob", "date", "time", "timestamp", "datetime", "boolean", "bool", "serial", "uuid", "json", "jsonb",
+      "INT", "INTEGER", "BIGINT", "SMALLINT", "TINYINT", "REAL", "FLOAT", "DOUBLE", "DECIMAL", "NUMERIC", "CHAR", "VARCHAR", "TEXT", "BLOB", "DATE", "TIME", "TIMESTAMP", "DATETIME", "BOOLEAN", "BOOL", "SERIAL", "UUID", "JSON", "JSONB"],
+    "literal": ["true", "false", "TRUE", "FALSE"]
+  }
+}

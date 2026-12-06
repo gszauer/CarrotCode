@@ -2,6 +2,12 @@
 .*/
 !.gitignore
 
+# Secrets and local environment.
+.env
+.env.*
+*.pem
+*.key
+
 # Dependencies and local build/test output.
 node_modules/
 test-results/
@@ -10,3 +16,32 @@ playwright-report/
 # Logs and OS/editor noise.
 *.log
 .DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Local-only reference repos.
+references/
+
+# Build output.
+/target/
+/dist/
+/build/
+
+# Rust and profiling leftovers.
+*.rs.bk
+*.pdb
+*.profraw
+perf.data*
+flamegraph.svg
+
+# Packaged releases (packaging/ scripts write them under build/, but never commit one made elsewhere).
+*.dmg
+*.msi
+*.AppImage
+*.deb
+*.rpm
+
+# Half-written files from an interrupted save.
+*.tmp

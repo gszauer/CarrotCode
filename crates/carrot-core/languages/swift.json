@@ -1,0 +1,25 @@
+{
+  "name": "Swift",
+  "files": ["%.swift$"],
+  "comment": "//",
+  "block_comment": ["/*", "*/"],
+  "patterns": [
+    { "pattern": "//.*", "type": "comment" },
+    { "pattern": ["/%*", "%*/"], "type": "comment" },
+    { "pattern": ["\"\"\"", "\"\"\""], "type": "string" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": "0[xXbBoO][%x_]+", "type": "number" },
+    { "pattern": "%d[%d_]*[%d%.eE_]*", "type": "number" },
+    { "pattern": "@[%a_][%w_]*", "type": "keyword2" },
+    { "pattern": "#[%a_][%w_]*", "type": "keyword" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&%?:]", "type": "operator" },
+    { "pattern": "func%s+()[%a_][%w_]*", "type": ["keyword", "function"] },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["associatedtype", "class", "deinit", "enum", "extension", "fileprivate", "func", "import", "init", "inout", "internal", "let", "open", "operator", "private", "precedencegroup", "protocol", "public", "rethrows", "static", "struct", "subscript", "typealias", "var", "break", "case", "catch", "continue", "default", "defer", "do", "else", "fallthrough", "for", "guard", "if", "in", "repeat", "return", "throw", "switch", "where", "while", "as", "is", "try", "throws", "async", "await", "actor", "some", "any", "mutating", "nonmutating", "override", "final", "lazy", "weak", "unowned", "convenience", "required", "dynamic", "get", "set", "willSet", "didSet"],
+    "keyword2": ["self", "Self", "super", "Int", "UInt", "Double", "Float", "Bool", "String", "Character", "Array", "Dictionary", "Set", "Optional", "Any", "AnyObject", "Void"],
+    "literal": ["true", "false", "nil"]
+  }
+}

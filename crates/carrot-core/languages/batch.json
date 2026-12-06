@@ -1,0 +1,22 @@
+{
+  "name": "Batch",
+  "files": ["%.bat$", "%.cmd$", "%.nt$"],
+  "comment": "REM",
+  "patterns": [
+    { "pattern": "^%s*@?[rR][eE][mM]%f[%s].*", "type": "comment" },
+    { "pattern": "^%s*@?[rR][eE][mM]$", "type": "comment" },
+    { "pattern": "^%s*::.*", "type": "comment" },
+    { "pattern": "^%s*:[%w_]+", "type": "function" },
+    { "pattern": ["\"", "\""], "type": "string" },
+    { "pattern": "%%%%?~?[%w_]", "type": "keyword2" },
+    { "pattern": "%%[%w_]+%%", "type": "keyword2" },
+    { "pattern": "![%w_]+!", "type": "keyword2" },
+    { "pattern": "%d+", "type": "number" },
+    { "pattern": "[@<>|&=]", "type": "operator" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["if", "IF", "else", "ELSE", "for", "FOR", "in", "IN", "do", "DO", "goto", "GOTO", "call", "CALL", "exit", "EXIT", "set", "SET", "setlocal", "SETLOCAL", "endlocal", "ENDLOCAL", "echo", "ECHO", "not", "NOT", "exist", "EXIST", "defined", "DEFINED", "errorlevel", "ERRORLEVEL", "shift", "SHIFT", "pause", "PAUSE", "start", "START", "cd", "CD", "pushd", "PUSHD", "popd", "POPD", "equ", "EQU", "neq", "NEQ", "lss", "LSS", "leq", "LEQ", "gtr", "GTR", "geq", "GEQ"],
+    "literal": ["on", "ON", "off", "OFF", "nul", "NUL"]
+  }
+}

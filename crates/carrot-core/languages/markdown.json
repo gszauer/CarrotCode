@@ -1,0 +1,30 @@
+{
+  "name": "Markdown",
+  "files": ["%.md$", "%.markdown$", "%.mdown$", "%.mkd$", "%.mdx$"],
+  "block_comment": ["<!--", "-->"],
+  "patterns": [
+    { "pattern": "\\.", "type": "normal" },
+    { "pattern": ["<!%-%-", "%-%->"], "type": "comment" },
+    { "pattern": ["^%s*```", "^%s*```"], "type": "string" },
+    { "pattern": ["^%s*~~~", "^%s*~~~"], "type": "string" },
+    { "pattern": ["``", "``", "\\"], "type": "string" },
+    { "pattern": ["`", "[`\n]", "\\"], "type": "string" },
+    { "pattern": ["~~", "~~", "\\"], "type": "keyword2" },
+    { "pattern": "^%s*[%-%*_][%s%-%*_]*[%-%*_]%s*$", "type": "comment" },
+    { "pattern": "^%s*#+%s.*", "type": "keyword" },
+    { "pattern": "^%s*#+$", "type": "keyword" },
+    { "pattern": "^%s*>.*", "type": "comment" },
+    { "pattern": "^%s*[%*%-%+]%s", "type": "operator" },
+    { "pattern": "^%s*%d+[%.%)]%s", "type": "operator" },
+    { "pattern": "%*%*[^%*\n]+%*%*", "type": "keyword2" },
+    { "pattern": "__[^_\n]+__", "type": "keyword2" },
+    { "pattern": "%*[^%*%s][^%*\n]-%*", "type": "literal" },
+    { "pattern": "%f[%w_]_[^_%s][^_\n]-_%f[^%w_]", "type": "literal" },
+    { "pattern": "!?%[[^%]]*%]%([^%)]*%)", "type": "function" },
+    { "pattern": "!?%[[^%]]*%]%[[^%]]*%]", "type": "function" },
+    { "pattern": "^%s*%[[^%]]+%]:.*", "type": "function" },
+    { "pattern": "https?://[%w%-%._~:/%?#%[%]@!%$&'%(%)%*%+,;=%%]+", "type": "function" },
+    { "pattern": "<https?://[^>]*>", "type": "function" },
+    { "pattern": "|", "type": "operator" }
+  ]
+}

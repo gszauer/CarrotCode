@@ -1,0 +1,22 @@
+{
+  "name": "XML",
+  "files": ["%.xml$", "%.xsd$", "%.xsl$", "%.xslt$", "%.svg$", "%.plist$", "%.csproj$", "%.vcxproj$", "%.props$", "%.targets$", "%.xaml$", "%.resx$", "%.config$", "%.manifest$", "%.rss$", "%.atom$", "%.kml$", "%.gpx$", "%.wsdl$", "%.nuspec$", "%.storyboard$", "%.xib$", "%.tmx$", "%.tsx$x"],
+  "headers": ["<%?xml"],
+  "block_comment": ["<!--", "-->"],
+  "patterns": [
+    { "pattern": ["<!%-%-", "%-%->"], "type": "comment" },
+    { "pattern": ["<!%[CDATA%[", "%]%]>"], "type": "string" },
+    { "pattern": ["%f[^>][^<]", "%f[<]"], "type": "normal" },
+    { "pattern": ["\"", "\"", "\\"], "type": "string" },
+    { "pattern": ["'", "'", "\\"], "type": "string" },
+    { "pattern": "&[%w#]+;", "type": "literal" },
+    { "pattern": "0x[%da-fA-F]+", "type": "number" },
+    { "pattern": "-?%d+[%d%.]*f?", "type": "number" },
+    { "pattern": "%f[^<]%?[%a_][%w_]*", "type": "keyword2" },
+    { "pattern": "%f[^<]![%a_][%w_]*", "type": "keyword2" },
+    { "pattern": "%f[^<][%a_][%w_%-:%.]*", "type": "function" },
+    { "pattern": "%f[^<]/[%a_][%w_%-:%.]*", "type": "function" },
+    { "pattern": "[%a_][%w_%-:%.]*", "type": "keyword" },
+    { "pattern": "[/<>=%?]", "type": "operator" }
+  ]
+}

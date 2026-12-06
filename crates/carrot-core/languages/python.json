@@ -1,0 +1,28 @@
+{
+  "name": "Python",
+  "files": ["%.py$", "%.pyw$", "%.pyi$", "%.rpy$", "SConstruct$", "SConscript$", "%.bzl$", "BUILD$", "WORKSPACE$"],
+  "headers": ["^#!.*python"],
+  "comment": "#",
+  "block_comment": ["\"\"\"", "\"\"\""],
+  "patterns": [
+    { "pattern": "#.*", "type": "comment" },
+    { "pattern": ["[rubfRUBF]*\"\"\"", "\"\"\""], "type": "string" },
+    { "pattern": ["[rubfRUBF]*'''", "'''"], "type": "string" },
+    { "pattern": ["[rubfRUBF]*\"", "[\"\n]", "\\"], "type": "string" },
+    { "pattern": ["[rubfRUBF]*'", "['\n]", "\\"], "type": "string" },
+    { "pattern": "0[xXoObB][%x_]+", "type": "number" },
+    { "pattern": "%d[%d_]*[%d%.eE_]*j?", "type": "number" },
+    { "pattern": "%.%d+[%deE]*j?", "type": "number" },
+    { "pattern": "@[%a_][%w_%.]*", "type": "keyword2" },
+    { "pattern": "[%+%-=/%*%^%%<>!~|&:]", "type": "operator" },
+    { "pattern": "def%s+()[%a_][%w_]*", "type": ["keyword", "function"] },
+    { "pattern": "class%s+()[%a_][%w_]*", "type": ["keyword", "keyword2"] },
+    { "pattern": "[%a_][%w_]*%f[(]", "type": "function" },
+    { "pattern": "[%a_][%w_]*", "type": "symbol" }
+  ],
+  "symbols": {
+    "keyword": ["class", "finally", "is", "return", "continue", "for", "lambda", "try", "def", "from", "nonlocal", "while", "and", "global", "not", "with", "as", "elif", "if", "or", "else", "import", "pass", "break", "except", "in", "del", "raise", "yield", "assert", "async", "await", "match", "case", "type"],
+    "keyword2": ["self", "cls", "int", "str", "float", "bool", "list", "dict", "set", "tuple", "bytes", "object", "print", "len", "range", "super", "isinstance"],
+    "literal": ["None", "True", "False", "NotImplemented", "Ellipsis", "__name__", "__init__", "__main__"]
+  }
+}
