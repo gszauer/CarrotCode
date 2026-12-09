@@ -37,7 +37,8 @@ fn open(app: &CarrotApp, host: &mut DialogHost, prompt: &Prompt) {
         Prompt::SaveChanges { doc, .. } => {
             let scope = if app.closing.quit { CloseScope::Quit } else { CloseScope::Close };
             let remaining = app.closing.tabs.len().saturating_sub(1);
-            host.open(UnsavedChangesDialog::new(scope, doc_name(app, *doc)).remaining(remaining));
+            // Moonlighter (Linux) asks Save / Don't Save / Cancel like its own apps, not Windows' Yes / No / Cancel
+            host.open(UnsavedChangesDialog::new(scope, doc_name(app, *doc)).remaining(remaining).document_wording(cfg!(target_os = "linux")));
         }
         Prompt::Reload { doc } => {
             let name = doc_name(app, *doc);
