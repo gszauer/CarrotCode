@@ -3,11 +3,15 @@
 
 mod app;
 mod commands;
+#[cfg(any(target_os = "linux", test))]
+mod dbusmenu;
 mod dialogs;
 mod editor;
 mod files;
 mod find;
 mod fonts;
+#[cfg(target_os = "linux")]
+mod global_menu;
 mod menus;
 mod platform;
 mod prefs;

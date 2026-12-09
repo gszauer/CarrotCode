@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Carrot Code
+GenericName=Text Editor
+Comment=A lightweight, tab-based text editor for programmers
+Exec=carrotcode %F
+Icon=carrotcode
+Terminal=false
+Categories=Utility;TextEditor;
+Keywords=text;editor;code;programming;notepad;
+StartupNotify=true
+StartupWMClass=carrotcode
+MimeType=text/plain;text/markdown;text/x-log;text/x-nfo;text/csv;text/tab-separated-values;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-csharp;text/x-java;text/x-go;text/rust;text/x-python3;text/x-python;text/x-lua;text/javascript;application/json;application/schema+json;text/html;application/xhtml+xml;text/css;text/x-scss;text/x-sass;application/xml;application/xslt+xml;application/yaml;application/toml;application/sql;application/x-php;application/x-shellscript;application/x-fishscript;application/x-bat;text/x-makefile;text/x-cmake;text/x-patch;application/x-desktop;text/x-systemd-unit;text/x-dbus-service;application/x-zerosize;

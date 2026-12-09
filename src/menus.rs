@@ -1,6 +1,7 @@
 //! The menus, as one model that both bars read: on macOS the native menu bar at the top of the screen, laid out the
 //! way Mac apps lay theirs out (the app menu with Settings and Quit; Window with the open documents), and on
-//! Windows, Linux and the web the bar in the window's title bar, as Notepad++ has it.
+//! Windows, Linux and the web the bar in the window's title bar, as Notepad++ has it. On Linux the menus are also
+//! exported to the desktop's menu bar (Moonlighter's), and leave the window while it shows them (`global_menu.rs`).
 //!
 //! Every row runs a command. Rows that pick from a list (a language, an encoding, an open tab) run one command with the
 //! choice as its parameter.
@@ -27,6 +28,12 @@ pub const MNEMONICS: [(&str, char); 7] = [
     ("Highlight", 'H'),
     ("Window", 'W'),
 ];
+
+/// The preferred mnemonic letter of the menu titled `title`, for the desktop's menu bar.
+#[cfg(target_os = "linux")]
+pub fn mnemonic(title: &str) -> Option<char> {
+    MNEMONICS.iter().find(|(t, _)| *t == title).map(|(_, letter)| *letter)
+}
 
 /// `cmd` with a parameter, for a row that picks one entry of a list.
 pub fn with_param(cmd: Cmd, params: Value) -> CommandRef {
@@ -238,11 +245,15 @@ pub struct Menus {
     /// The fingerprint of the app state the model was built from (`CarrotApp::menu_key`).
     pub key: Option<u64>,
     pub model: Option<Tracked<MenuBar>>,
-    /// The in-window bar's layout (Windows, Linux, web), and a count of its changes.
+    /// The in-window bar's layout (Windows, Linux, web), and a count of its changes. On Linux the desktop's menu bar
+    /// shows the same layout.
     pub shown: Option<Tracked<MenuBar>>,
     pub shown_version: u64,
     #[cfg(target_os = "macos")]
     pub native: Option<craft::menu::NativeMenu>,
+    /// The menus exported to the desktop's menu bar.
+    #[cfg(target_os = "linux")]
+    pub global: Option<crate::global_menu::GlobalMenu>,
 }
 
 impl Menus {
@@ -255,7 +266,7 @@ impl Menus {
                 None => self.model = Some(Tracked::new(bar)),
             }
         }
-        if (changed || self.shown.is_none()) && !self.is_native()
+        if (changed || self.shown.is_none()) && !self.in_mac_bar()
             && let Some(model) = &self.model
         {
             let laid = laid_out(model, Target::current(), ctx).bar;
@@ -273,8 +284,17 @@ impl Menus {
         }
     }
 
-    /// Whether the menus are in the Mac menu bar.
+    /// Whether the menus are out of the window: in the Mac menu bar, or in the desktop's menu bar on Linux.
     pub fn is_native(&self) -> bool {
+        #[cfg(target_os = "linux")]
+        return self.global.as_ref().is_some_and(|g| g.shown());
+        #[cfg(not(target_os = "linux"))]
+        self.in_mac_bar()
+    }
+
+    /// Whether the menus are in the Mac menu bar, which needs no in-window layout. The Linux desktop's bar shows the
+    /// in-window layout, which the window needs back when the desktop's bar goes.
+    fn in_mac_bar(&self) -> bool {
         #[cfg(target_os = "macos")]
         return self.native.is_some();
         #[cfg(not(target_os = "macos"))]

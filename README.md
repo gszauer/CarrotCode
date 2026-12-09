@@ -47,6 +47,40 @@ cargo test --workspace                      # the editing core and the app's mod
 On macOS, `./packaging/macos.sh` builds `build/Carrot Code.app` (ad-hoc signed, or set `MACOS_SIGN_IDENTITY`). Drag it to
 Applications. It shows under Open With for text and other files, and opens files dropped on its Dock icon.
 
+### Linux
+
+Built and tested on Debian 13 (arm64; amd64 type-checks), under Wayland; X11 works too. The build needs only the Rust
+toolchain and a C compiler (`build-essential`); no `-dev` packages. The binary links only libc; at run time it loads
+`libwayland-client0` and `libxkbcommon0` (or the X11 libraries), and Vulkan or OpenGL (`mesa-vulkan-drivers` or `libegl1` and
+`libgl1-mesa-dri`); file dialogs go through the desktop's portal (`xdg-desktop-portal`).
+
+```sh
+cargo build --release --locked
+cargo test --workspace --locked
+./packaging/linux.sh /usr/local                              # build, then stage an install tree (DESTDIR is honoured)
+SKIP_BUILD=1 DESTDIR=/tmp/stage ./packaging/linux.sh /usr    # stage an existing build
+```
+
+`packaging/linux.sh` installs `bin/carrotcode`, `share/applications/carrotcode.desktop`, the icon at 16 to 512 pixels
+in `share/icons/hicolor` (made from `carrotcode.png`, in `packaging/linux/icons`) and the licences in
+`share/licenses/carrotcode`. The window's Wayland app id (X11 class) is `carrotcode`, which the desktop file names in
+`StartupWMClass`.
+
+**File types.** Carrot Code has no file format of its own, so it installs no shared-mime-info package. The desktop file
+lists the standard text types it opens: plain text, Markdown, logs, CSV, the source types of its built-in languages
+(C, C++, C#, Java, Go, Rust, Python, Lua, JavaScript, JSON, HTML, CSS, XML, YAML, TOML, SQL, PHP, shell, batch,
+Makefile, CMake, diffs) and config files (`.desktop`, systemd units). Files the MIME database doesn't know (`.glsl`,
+`.swift`, `.ini`, …) are `text/plain` there when they hold text. It doesn't claim `image/png` or `application/zip`:
+Encoding › QR › Decode reads those, and so does opening or dropping one, but listing them would put a text editor in
+Open With for every picture and archive.
+
+**Menus in the desktop's menu bar.** On Linux the menus are also exported over D-Bus as `com.canonical.dbusmenu` at
+`/MenuBar`, and the window is registered with `com.canonical.AppMenu.Registrar` (the window id is the process id, as
+Wayland has no window ids): the protocol global menu bars such as Moonlighter's read. While a registrar has the window,
+the window's own menu bar is hidden; without one (most desktops), or when it goes away, the window shows its menus as
+before. Clicks there run the same commands, and checks, radio choices and greyed items follow the app. Set
+`MOONUI_GLOBAL_MENU=0` to not export the menus, or `=1` to hide the window's menu bar even without a registrar.
+
 The browser build needs [Trunk](https://trunkrs.dev):
 
 ```sh

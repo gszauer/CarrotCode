@@ -51,6 +51,11 @@ fmv-macos-events = "=0.1.0"
 # The user defaults that keep AppKit's own items (Writing Tools, AutoFill, Dictation, Emoji) out of the Edit menu.
 objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSString", "NSUserDefaults"] }
 
+# The menus in the desktop's menu bar (Moonlighter's): com.canonical.dbusmenu over the session bus. The version the
+# file dialogs already build.
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus = "5"
+
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"

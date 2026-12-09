@@ -178,6 +178,12 @@ impl CarrotApp {
         self.now = Instant::now().duration_since(start).as_secs_f64();
         #[cfg(target_os = "macos")]
         self.poll_native_menu(ui.ctx());
+        #[cfg(target_os = "linux")]
+        if let Some(global) = &self.menus.global {
+            for command in global.take_clicks() {
+                crate::global_menu::run(ui.ctx(), command);
+            }
+        }
         for cmd in std::mem::take(&mut self.ui.queued) {
             self.run(cmd);
         }
@@ -266,6 +272,8 @@ impl CarrotApp {
         crate::platform::set_unsaved_guard(self.has_unsaved() && !self.settings.restore_session);
         #[cfg(target_os = "macos")]
         self.sync_native_menu(ui.ctx());
+        #[cfg(target_os = "linux")]
+        self.sync_global_menu(ui.ctx());
         // The shell hands the app a frame's fired commands at the start of the next frame. In the browser that is too
         // late for File › Open: Safari opens a file chooser only inside the click's own event, and eframe runs the
         // click's frame inside that event. So the browser takes this frame's output at its last pass, here, and Open
@@ -314,6 +322,27 @@ impl CarrotApp {
         let crate::menus::Menus { model, native, .. } = &mut self.menus;
         let (Some(native), Some(model)) = (native.as_mut(), model.as_ref()) else { return };
         native.sync_with(model, || crate::menus::laid_out(model, craft::menu::Target::Mac, ctx));
+    }
+}
+
+#[cfg(target_os = "linux")]
+impl CarrotApp {
+    /// After the pass: brings the desktop's menu bar up to date while it shows the menus. Each row's enabled and
+    /// checked state follow its command, as in the in-window bar; the built-in Quit is always there.
+    fn sync_global_menu(&self, ctx: &egui::Context) {
+        let crate::menus::Menus { global, shown, .. } = &self.menus;
+        let (Some(global), Some(bar)) = (global.as_ref(), shown.as_ref()) else { return };
+        if !global.shown() {
+            return;
+        }
+        let state = |command: &craft::menu::CommandRef| {
+            if craft::menu::Builtin::of(command).is_some() {
+                return crate::dbusmenu::State { enabled: true, checked: None };
+            }
+            let resolved = craft::ui::runtime::commands::resolve(ctx, command.clone());
+            crate::dbusmenu::State { enabled: resolved.enabled, checked: resolved.checked }
+        };
+        global.sync(bar, &crate::menus::mnemonic, &state);
     }
 }
 

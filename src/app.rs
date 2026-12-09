@@ -59,7 +59,7 @@ pub struct CarrotApp {
     /// The status bar menu that is open, and the button it hangs from.
     pub status_menu: Option<(crate::ui::StatusMenu, egui::Rect)>,
     pub active_prompt: Option<Prompt>,
-    /// The menus: the model, the in-window bar's layout and, on the Mac, the native menu bar.
+    /// The menus: the model, the in-window bar's layout and, on the Mac, the native menu bar (on Linux, the desktop's).
     pub menus: crate::menus::Menus,
     /// Files Finder asks the app to open, and its quit request.
     #[cfg(target_os = "macos")]
@@ -116,6 +116,10 @@ impl CarrotApp {
         }
         #[cfg(target_os = "macos")]
         app.install_native_menu(ctx);
+        #[cfg(target_os = "linux")]
+        {
+            app.menus.global = crate::global_menu::GlobalMenu::start(ctx);
+        }
         if !app.language_errors.is_empty() {
             let message = app.language_errors.join("\n");
             app.prompts.push(Prompt::Error { title: "Some language files could not load".into(), message });
